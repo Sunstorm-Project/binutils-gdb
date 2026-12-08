@@ -1,0 +1,9 @@
+P SSTlsolc  POSIX compatibility library
+P SSTlstdc  libstdc++ runtime
+P SSTncurs  ncurses (TUI frontend)
+P SSTrdln   readline (command-line editing)
+P SSTzlib   Data compression library
+P SSTexpat  XML parser (XML target descriptions)
+P SSTmpfr   Multi-precision float (extended FP debugging)
+P SSTgmp    GNU multiprecision (mpfr dep)
+P SSTliconv Character encoding conversion library

@@ -1,0 +1,14 @@
+# Package traits — gdb
+# Symbol table/DWARF walking, breakpoint logic, expression evaluation.
+# Large binary; symbol-lookup and unwinding are hot paths but not
+# dominating regressions on SS4 — interactive use, not throughput.
+workload_profileable=yes
+loop_heavy=no
+threads_self_managed=no
+alias_clean=no
+alignment_clean=no
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=yes
+vis_beneficial=no
+expected_outputs=binary,headers,library,man
