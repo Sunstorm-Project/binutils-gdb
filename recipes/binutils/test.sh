@@ -69,9 +69,17 @@ $COMMON_BIN/nm --version >/dev/null 2>&1 \
 $COMMON_BIN/objdump --version >/dev/null 2>&1 \
     || { echo "FAIL: objdump --version failed"; exit 1; }
 
-# Installed native tools must search the target root, not a build container.
+# GNU ld may print an empty sysroot for /. Check where it finds native libc.
 runtime_sysroot=`"$COMMON_BIN/ld" --print-sysroot`
-[ "$runtime_sysroot" = / ] || { echo "FAIL: native ld has a build sysroot"; exit 1; }
+case "$runtime_sysroot" in
+    ""|/) ;;
+    *) echo "FAIL: native ld has a build sysroot: $runtime_sysroot"; exit 1 ;;
+esac
+"$COMMON_BIN/ld" -t -e test_fn -o link-probe test.o -lc > linker-search
+nawk '
+    $0 == "/lib/libc.so" || $0 == "/usr/lib/libc.so" { found=1 }
+    END { exit !found }
+' linker-search || { echo "FAIL: native linker did not find Solaris libc"; exit 1; }
 # Check both default executable and shared scripts; compiler flags alone do
 # not stop a linker from moving legacy constructor inputs into INIT_ARRAY.
 for mode in executable shared; do
@@ -80,7 +88,7 @@ for mode in executable shared; do
     else
         "$COMMON_BIN/ld" --verbose > linker-script
     fi
-    awk '
+    nawk '
         $1 == ".init_array" { region=1; seen=1 }
         $1 == ".fini_array" { region=2 }
         $1 == "}" { region=0 }
