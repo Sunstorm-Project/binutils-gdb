@@ -1,0 +1,13 @@
+# Package traits — binutils
+# Assembler, linker, binary tools; relocation processing has hot loops.
+# Large binary with many subcommands — code layout matters.
+workload_profileable=yes
+loop_heavy=yes
+threads_self_managed=no
+alias_clean=no
+alignment_clean=no
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=yes
+vis_beneficial=no
+expected_outputs=binary,headers,library,man
